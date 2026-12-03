@@ -5,26 +5,25 @@ const vm = require('node:vm');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 
-function animation(reduced = false) {
-  const frames = new Map(), listeners = {}, buttonEvents = {}, dots = [];
+function animation(reduced = false, language = 'zh') {
+  const frames = new Map(), listeners = {}, drawn = [], dots = [];
   let next = 0, intersection;
   const motion = {matches:reduced, addEventListener(){}};
-  const context = {setTransform(){}, clearRect(){dots.length=0;}, fillText(){}, fillRect(x,y){dots.push({x,y});}};
+  const context = {setTransform(){}, clearRect(){dots.length=0;drawn.length=0;}, fillText(text){drawn.push(text);}, fillRect(x,y){dots.push({x,y});}};
   const canvas = {getContext:()=>context, getBoundingClientRect:()=>({left:0,top:0,width:360,height:220})};
-  const button = {hidden:true, addEventListener:(name,fn)=>buttonEvents[name]=fn};
   const classes = new Set();
-  const stage = {clientWidth:360,clientHeight:220,classList:{add:value=>classes.add(value)},querySelector:s=>s==='canvas'?canvas:button,addEventListener(){}};
+  const stage = {dataset:{language},clientWidth:360,clientHeight:220,classList:{add:value=>classes.add(value)},querySelector:()=>canvas,addEventListener(){}};
   const document = {
     body:{}, hidden:false, querySelector:()=>stage,getElementById:()=>null,
     addEventListener:(name,fn)=>listeners[name]=fn,
     createElement(){
       let character;
-      return {getContext:()=>({fillText:c=>character=c,getImageData(){
-        const data=new Uint8ClampedArray(180*180*4);
-        const [x,y]=character==='李'?[22,17]:[50,41];
-        data[(y*180+x)*4+3]=255;
+      const source={width:0,height:0};return Object.assign(source,{getContext:()=>({fillText:c=>character=c,getImageData(){
+        const data=new Uint8ClampedArray(source.width*source.height*4);
+        const [x,y]=['李','Xiang'].includes(character)?[22,18]:[50,42];
+        data[(y*source.width+x)*4+3]=255;
         return {data};
-      }})};
+      }})});
     }
   };
   vm.runInNewContext(fs.readFileSync(path.join(root,'js/about-progress.js'),'utf8'), {
@@ -35,15 +34,16 @@ function animation(reduced = false) {
     requestAnimationFrame:fn=>{const id=++next;frames.set(id,fn);return id;},
     cancelAnimationFrame:id=>frames.delete(id)
   });
-  return {frames,dots,button,classes,document,show:value=>intersection([{isIntersecting:value}]),
+  return {frames,dots,drawn,classes,document,show:value=>intersection([{isIntersecting:value}]),
     tick(time){const [id,fn]=frames.entries().next().value;frames.delete(id);fn(time);},
-    replay:()=>buttonEvents.click(),visibility:()=>listeners.visibilitychange()};
+    visibility:()=>listeners.visibilitychange()};
 }
 
 test('both About pages retain all four concrete updates, localized titles and native navigation',()=>{
-  for(const [file,title] of [['about.html','Xiang <em>in progress.</em>'],['zh/about.html','李想，<em>正在完成理想。</em>']]){
+  for(const [file,title] of [['about.html','Xiang in progress.'],['zh/about.html','李想，正在完成理想。']]){
     const html=fs.readFileSync(path.join(root,file),'utf8');
-    assert.ok(html.includes(title));
+    assert.ok(html.includes('aria-label="'+title+'"'));
+    assert.doesNotMatch(html,/about-glyph-replay|<button/);
     assert.deepEqual([...html.matchAll(/data-focus="([^"]+)"/g)].map(m=>m[1]),['study','phd','internship','research']);
     for(const text of ['NTU','PhD','CCF-A'])assert.ok(html.includes(text));
     assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
@@ -52,16 +52,14 @@ test('both About pages retain all four concrete updates, localized titles and na
   }
 });
 
-test('reduced motion draws a stable completed glyph without a perpetual animation loop',()=>{
-  const a=animation(true);
-  assert.ok(a.classes.has('is-enhanced'));
-  assert.equal(a.button.hidden,false);
-  a.show(true);a.tick(100);
-  assert.deepEqual(a.dots,[{x:62,y:54}]);
-  assert.equal(a.frames.size,0);
-  a.replay();a.tick(200);
-  assert.deepEqual(a.dots,[{x:34,y:30}]);
-  assert.equal(a.frames.size,0);
+test('reduced motion keeps the localized name legible, with no loop or replay button',()=>{
+  for(const language of ['zh','en']){
+    const a=animation(true,language);assert.ok(a.classes.has('is-enhanced'));
+    a.show(true);a.tick(100);
+    assert.ok(a.drawn.includes(language==='zh'?'李':'Xiang'));
+    if(language==='zh')assert.ok(a.drawn.includes('想'));
+    assert.equal(a.frames.size,0);
+  }
 });
 
 test('the name animation releases its frame when offscreen or hidden and resumes on return',()=>{
@@ -71,4 +69,15 @@ test('the name animation releases its frame when offscreen or hidden and resumes
   a.show(true);assert.equal(a.frames.size,1);
   a.document.hidden=true;a.visibility();assert.equal(a.frames.size,0);
   a.document.hidden=false;a.visibility();assert.equal(a.frames.size,1);
+});
+
+test('each language reaches its second word and returns to the name automatically',()=>{
+  for(const language of ['zh','en']){
+    const a=animation(false,language);a.show(true);a.tick(100);
+    assert.ok(a.drawn.includes(language==='zh'?'李':'Xiang'));
+    for(let i=1;i<=145;i++)a.tick(100+i*40);
+    assert.ok(a.drawn.includes(language==='zh'?'理':'dream'));
+    for(let i=146;i<=270;i++)a.tick(100+i*40);
+    assert.ok(a.drawn.includes(language==='zh'?'李':'Xiang'));
+  }
 });
