@@ -1,0 +1,6 @@
+{
+  "markdown.copyFiles.destination": {
+    "/blogs/Hot100.md": "Hot100_files/"
+  },
+  "markdown.updateLinksOnFileMove.enabled": "always"
+}
