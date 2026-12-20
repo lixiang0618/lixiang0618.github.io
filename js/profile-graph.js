@@ -9,7 +9,7 @@
   const text = zh ? {close: '关闭', previous: '← 上一项', next: '下一项 →', replay: '重播开场 ⟳', skip: '跳过开场', portrait: '切换照片'} :
     {close: 'Close', previous: '← Previous', next: 'Next →', replay: 'Replay intro ⟳', skip: 'Skip intro', portrait: 'Change portrait'};
   const resource = file => '/Resources/' + file;
-  const artKeys = {research: ['cchan', 'sna', 'or'], internship: ['wellife', 'graphrag'], projects: ['learngo', 'recommender']};
+  const artKeys = {research: ['cchan', 'sna', 'or'], internship: ['wellife', 'graphrag'], projects: ['agent', 'learngo', 'recommender']};
   const media = {
     cchan: ['research-gnn-2.png'], sna: ['research-sna-2.png'], or: ['research-asrs-1.png'],
     wellife: ['internship-nus-1.png', 'internship-nus-2.jpg', 'internship-nus-3.jpg'],
@@ -28,6 +28,28 @@
     const name = new URL(src, location.href).pathname.split('/').pop();
     return /^(portrait-[123]|sports-\d+)\.jpg$/.test(name) ? '/assets/homepage/' + name : src;
   };
+  const projectResults = {
+    agent: [zh ? 'Kaggle 银牌' : 'Kaggle Silver', '163', '7,142'],
+    learngo: [zh ? '二等奖' : 'Second Prize', '15', '374'],
+    recommender: ['Distinguished', '3', '63']
+  };
+  function projectHeading(record, title, meta) {
+    title.textContent = record.title;
+    meta.textContent = record.meta;
+    const result = projectResults[record.key];
+    if (!result) return;
+    if (record.key === 'agent') {
+      const logo = element('span', 'gem-google');
+      for (const letter of 'Google') logo.append(element('span', '', letter));
+      title.replaceChildren(logo, ' ', record.title);
+    }
+    const [award, place, total] = result;
+    const score = element('span', 'gem-score');
+    const rank = element('strong', '', place);
+    rank.append(element('small', '', ' / ' + total));
+    score.append(element('b', '', award), rank);
+    meta.prepend(score);
+  }
   function recordButton(record, mode) {
     const index = records.push(record) - 1;
     const button = element('button', 'graph-record');
@@ -60,8 +82,12 @@
       }
       button.append(art);
     }
-    button.append(element('span', 'graph-record-title', record.title));
-    if (record.meta) button.append(element('span', 'graph-record-meta', record.meta));
+    const title = element('span', 'graph-record-title');
+    const meta = element('span', 'graph-record-meta');
+    if (record.key === 'agent') button.classList.add('gem-record');
+    projectHeading(record, title, meta);
+    button.append(title);
+    if (record.meta) button.append(meta);
     button.addEventListener('click', () => openDetails(records, index, button));
     return button;
   }
@@ -373,8 +399,7 @@
   function fillDetails() {
     const record = collection[current];
     dialog.querySelector('.graph-dialog-section').textContent = record.section;
-    dialog.querySelector('h2').textContent = record.title;
-    dialog.querySelector('.graph-dialog-meta').textContent = record.meta;
+    projectHeading(record, dialog.querySelector('h2'), dialog.querySelector('.graph-dialog-meta'));
     dialog.querySelector('.graph-dialog-copy').innerHTML = record.body;
     dialog.querySelector('.graph-dialog-images').replaceChildren(...record.images.map(source => {
       const image = element('img');

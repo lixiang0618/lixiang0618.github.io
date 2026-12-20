@@ -484,3 +484,16 @@ html.graph-modal-open { overflow: hidden; scrollbar-gutter: stable; }
   .graph-statement-between { font-size:clamp(46px,12.5vw,65px); margin-top:6px; }
   .graph-statement-zh { max-width:none; margin:15px 0 0; text-align:center; font-size:12px; letter-spacing:.03em; }
 }
+.gem-google { font-weight:700; letter-spacing:-.04em; }
+.gem-google span:is(:first-child,:nth-child(4)) {color:#3367ce}
+.gem-google span:is(:nth-child(2),:last-child) {color:#ce382b}
+.gem-google span:nth-child(3) {color:#d58a00}
+.gem-google span:nth-child(5) {color:#238549}
+.gem-score {display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;color:#525f69;font-size:20px;margin-bottom:8px;line-height:1.4}
+.gem-score strong {font-size:26px;color:#40291d}
+.gem-score small {font-size:16px;color:#685946}
+.graph-dialog-meta .gem-score {max-width:460px;font-size:24px}
+.graph-dialog-meta .gem-score strong {font-size:32px}
+.graph-ready .gem-record .graph-record-art {background:#e6e2f4}
+.gem-contributions li {margin:1em 0}
+.gem-contributions strong,.gem-contributions li::marker {color:#594898;font-weight:700}

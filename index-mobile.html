@@ -219,11 +219,11 @@
   <script defer src="/js/profile-country-flags.js"></script>
   <script defer src="js/profile-location.js"></script>
   <script defer src="js/profile-layout.js"></script>
-  <link rel="stylesheet" href="/lab/gallery.css">
-  <link rel="stylesheet" href="/profile-graph.css">
+  <link rel="stylesheet" href="/lab/gallery.css?rev=gemma2">
+  <link rel="stylesheet" href="/profile-graph.css?rev=gemma2">
   <script defer src="/script.js"></script>
-  <script defer src="/js/profile-art.js"></script>
-  <script defer src="/js/profile-graph.js"></script>
+  <script defer src="/js/profile-art.js?rev=gemma2"></script>
+  <script defer src="/js/profile-graph.js?rev=gemma2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -399,6 +399,19 @@
 
     <section id="projects" class="section">
       <h2 class="section-title">Project Experience</h2>
+      <div class="row" data-project-key="agent">
+        <div class="row-text">
+          <h3>Gemma 4 Developer Agent Competition</h3>
+          <div class="meta-inline">Solo participant · December 2026</div>
+          <ol class="gem-contributions">
+            <li><strong>Designed the repair workflow.</strong> Compared staged handoffs, Skills and direct tool calls to see how the agent spent its limited time.</li>
+            <li><strong>Traced each step.</strong> Measured model wait time separately from tool execution. For one single-line change, generating the edit request took nearly 330 seconds. Applying it took 16 milliseconds.</li>
+            <li><strong>Analyzed failures.</strong> Compared file choices, patches and test results across runs on the same issue to identify repeated edits, incorrect paths and test environment problems.</li>
+          </ol>
+          <a class="floating-link" href="/lab/projects/agent/">Explore in Lab →</a>
+        </div>
+        <img loading="lazy" src="/Resources/project-gemma4agent-kaggle-silver.png" alt="Kaggle silver medal certificate">
+      </div>
       <div class="row">
         <div class="row-text">
           <h3>Team leader, LearnGo Development Project, 2025 Mobile Application Innovation Contest</h3>

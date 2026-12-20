@@ -220,11 +220,11 @@
   <script defer src="/js/profile-country-flags.js"></script>
   <script defer src="../js/profile-location.js"></script>
   <script defer src="../js/profile-layout.js"></script>
-  <link rel="stylesheet" href="/lab/gallery.css">
-  <link rel="stylesheet" href="/profile-graph.css">
+  <link rel="stylesheet" href="/lab/gallery.css?rev=gemma2">
+  <link rel="stylesheet" href="/profile-graph.css?rev=gemma2">
   <script defer src="/script.js"></script>
-  <script defer src="/js/profile-art.js"></script>
-  <script defer src="/js/profile-graph.js"></script>
+  <script defer src="/js/profile-art.js?rev=gemma2"></script>
+  <script defer src="/js/profile-graph.js?rev=gemma2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -388,6 +388,19 @@
 
     <section id="projects" class="section">
       <h2 class="section-title">项目经历</h2>
+      <div class="row" data-project-key="agent">
+        <div class="row-text">
+          <h3>Gemma 4 Developer Agent Competition</h3>
+          <div class="meta-inline">个人参赛选手 · 2026 年 12 月</div>
+          <ol class="gem-contributions">
+            <li><strong>设计修复流程。</strong>对比阶段式任务交接、Skills 和直接调用工具三种方案，观察 Agent 如何分配有限的执行时间。</li>
+            <li><strong>建立逐步追踪。</strong>分别记录模型等待和工具耗时。一次单行修改中，生成编辑请求用了近 330 秒，实际编辑只用了 16 毫秒。</li>
+            <li><strong>复盘失败原因。</strong>对照同一问题多次运行的文件选择、补丁与评测结果，识别重复编辑、路径误判和测试环境问题。</li>
+          </ol>
+          <a class="floating-link" href="/zh/lab/projects/agent/">在 Lab 查看实验 →</a>
+        </div>
+        <img loading="lazy" src="/Resources/project-gemma4agent-kaggle-silver.png" alt="Kaggle 银牌证书">
+      </div>
       <div class="row">
         <div class="row-text">
           <h3>队长，LearnGo开发项目，2025移动应用创新大赛</h3>

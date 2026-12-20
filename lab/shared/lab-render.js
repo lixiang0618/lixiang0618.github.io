@@ -65,7 +65,22 @@
  }
  function galleryArt(id,lang){
   const l=(en,zh)=>label(lang,en,zh);let drawing='',caption='';
-  if(id==='learngo'){
+  if(id==='agent'){
+   caption=l('Which file handles URL highlighting?','哪个文件负责网址高亮？');
+   drawing=`<g class="gem-route">
+    <path class="gem-track" d="M90 120H126Q149 120 178 62H201M126 120Q149 120 178 178H201M408 178H483"/>
+    <circle cx="58" cy="120" r="32" fill="#54489c"/>
+    <text x="58" y="120" style="fill:white;font-size:36px">~</text>
+    <rect x="201" y="30" width="207" height="64" rx="11"/>
+    <rect x="201" y="146" width="207" height="64" rx="11"/>
+    <text x="304" y="62">markup.py</text>
+    <text x="304" y="178">highlighter.py</text>
+    <path class="gem-bad" pathLength="1" d="M90 120H126Q149 120 178 62H201M408 62h33c32 0 32-50 0-50H305q-12 0-12 17"/>
+    <g class="gem-cross"><circle cx="518" cy="62" r="30" fill="#b3382e"/><path d="M506 50l24 24m0-24-24 24"/></g>
+    <path class="gem-good" pathLength="1" d="M90 120H126Q149 120 178 178H201M408 178H483"/>
+    <g class="gem-check"><circle cx="518" cy="178" r="34" fill="#09614b"/><path d="M501 178l12 12 23-26"/></g>
+   </g>`;
+  }else if(id==='learngo'){
    caption=l('Retrieve context. Build understanding.','检索知识，让理解发生。');
    drawing=`<path class="gallery-track" d="M140 114H460"/><g class="rag-doc"><rect x="28" y="42" width="130" height="146" rx="6"/><path d="M48 68h74m-74 17h88m-88 17h58m-58 17h82m-82 17h66m-66 17h78"/><rect class="rag-scan" x="40" y="95" width="105" height="27" rx="3"/></g><g class="rag-retrieval"><rect x="234" y="50" width="132" height="38" rx="4"/><rect x="234" y="96" width="132" height="38" rx="4"/><rect x="234" y="142" width="132" height="38" rx="4"/><path d="M250 69h93m-93 46h72m-72 46h85"/></g><g class="rag-answer"><rect x="443" y="42" width="130" height="146" rx="6"/><path d="M462 69h52"/><path class="rag-generated" pathLength="1" d="M462 97h87m-87 21h74m-74 21h83m-83 21h56"/></g><circle class="rag-pulse" r="4" cx="186" cy="114"/><text x="93" y="218" text-anchor="middle">${l('Sources','学习资料')}</text><text x="300" y="218" text-anchor="middle">${l('Retrieval','知识检索')}</text><text x="508" y="218" text-anchor="middle">${l('Learning','智能辅助')}</text>`;
   }else if(id==='wellife'){
@@ -94,7 +109,9 @@
   return `<div class="gallery-art" data-gallery-art="${e(id)}"><svg viewBox="0 0 600 240" role="img" aria-label="${e(caption)}">${drawing}</svg><span class="gallery-caption">${e(caption)}</span></div>`;
  }
  function home(projects,lang){
-  const primary=projects.filter(p=>p.status!=='concept');
+  const priority = {learngo: -2, agent: -1, wellife: 1};
+  const primary=projects.filter(p=>p.status!=='concept')
+    .sort((a,b)=>(priority[a.id] || 0)-(priority[b.id] || 0));
   const copy={learngo:[label(lang,'RAG Learning Companion','RAG 智能学习伙伴'),label(lang,'Turn source material into grounded answers and structured learning.','从学习资料出发，检索知识，生成有据可循的回答与笔记。')],wellife:[t(primary.find(p=>p.id==='wellife')?.subtitle,lang),label(lang,'Explore the connections between food, movement and your day.','从食物与运动出发，观察一天的能量与营养。')],or:[label(lang,'Warehouse Simulation','仓储仿真'),label(lang,'Follow a shuttle through a storage cycle. Compare simulation with analysis.','跟随穿梭车完成存取循环，比较仿真与解析结果。')],cchan:[label(lang,'Healthcare Fraud Detection','医疗欺诈预测'),label(lang,'Explore coupling graphs and the economics of limited investigation.','探索耦合图，以及有限核查资源背后的经济成本。')],sna:[label(lang,'Social Network Analysis','社会网络分析'),label(lang,'Discover communities, core–periphery structure and brokerage across 26 libraries.','在 26 所高校图书馆的网络中，探索板块、核心—边缘与中间人。')]};
   return `<header class="lab-hero gallery-hero">${weave()}<div class="gallery-title"><h1>The Playground<span>.</span></h1><p class="lab-subtitle">${label(lang,'Where ideas become experiments.','让想法，成为实验。')}</p></div></header><section aria-labelledby="projects-title"><div class="section-heading"><h2 id="projects-title">${label(lang,'Explore the work','探索项目')}</h2></div><div class="lab-bento">${primary.map(p=>`<a class="project-card card-${e(p.id)}" href="${route(p,lang)}"><div class="card-meta">${status(p.status,lang)}<span class="card-arrow" aria-hidden="true">${arrow}</span></div><div class="card-body"><div class="gallery-copy"><h3>${e(p.title)}</h3><p class="card-subtitle">${e(copy[p.id]?.[0]||t(p.subtitle,lang))}</p><p>${e(copy[p.id]?.[1]||t(p.description,lang))}</p></div><div class="card-illustration">${galleryArt(p.id,lang)}</div></div></a>`).join('')}</div></section>`;
  }

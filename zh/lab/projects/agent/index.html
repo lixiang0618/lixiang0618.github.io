@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agent / RAG · Lab · Xiangology</title>
-  <meta name="description" content="围绕检索或 Agent 工作流的未来独立项目。">
+  <title>Gemma 4 Agent · Lab · Xiangology</title>
+  <meta name="description" content="我在 Google Gemma 4 开发者智能体比赛中的个人参赛项目。">
   <link rel="canonical" href="https://lxiang.cc/zh/lab/projects/agent/">
   <link rel="alternate" hreflang="en" href="https://lxiang.cc/lab/projects/agent/">
   <link rel="alternate" hreflang="zh-CN" href="https://lxiang.cc/zh/lab/projects/agent/">
   <link rel="alternate" hreflang="x-default" href="https://lxiang.cc/lab/projects/agent/">
-  <meta property="og:title" content="Agent / RAG · Lab · Xiangology">
-  <meta property="og:description" content="围绕检索或 Agent 工作流的未来独立项目。">
+  <meta property="og:title" content="Gemma 4 Agent · Lab · Xiangology">
+  <meta property="og:description" content="我在 Google Gemma 4 开发者智能体比赛中的个人参赛项目。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lxiang.cc/zh/lab/projects/agent/">
   <link rel="stylesheet" href="/editorial-curtain.css">
@@ -23,6 +23,7 @@
   <script defer src="/lab/shared/project-registry.js"></script>
   <script defer src="/lab/shared/lab-render.js"></script>
   <script defer src="/js/lab.js"></script>
+  <link rel="stylesheet" href="/lab/agent/agent.css"><script defer src="/lab/agent/agent.js"></script>
 </head>
 <body class="lab-page" data-project="agent">
   <header class="site-header">
@@ -37,7 +38,65 @@
   </header>
   <div class="lab-options"><a class="lab-language" href="/lab/projects/agent/" lang="en">English</a><button type="button" data-lab-theme aria-pressed="false">深色模式</button></div>
   <main class="lab-main" id="lab-main">
-    <a class="lab-back" href="/zh/lab.html">← 返回 Lab</a><header class="project-header"><div class="project-identity"><p class="lab-eyebrow">AI 工作流</p><span class="lab-status status-concept"><i aria-hidden="true"></i>概念阶段</span></div><h1>Agent / RAG</h1><p class="project-description">围绕检索或 Agent 工作流的未来独立项目。</p></header><section class="concept-note"><span class="concept-mark" aria-hidden="true"><svg class="lab-icon-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span><h2>一个仍在酝酿的方向。</h2><p>具体范围尚未确定。这里为未来的问题保留入口，不展示虚构实验。</p><a href="/zh/lab.html">看看 Lab 的其他探索 →</a></section>
+    <article class="gem">
+    <a class="lab-back" href="/zh/lab.html">← Lab</a>
+    <header class="gem-intro">
+      <div>
+        <strong class="gem-prize">Kaggle 银牌</strong>
+        <h1>Google <span>·</span> The Gemma 4 Developer Agent Competition</h1>
+        <p class="gem-rank"><b>163</b> / 7,142 支队伍 · 个人参赛</p>
+        <p>我独立参加了 Google 在 Kaggle 举办的这场比赛。任务是让 Gemma 4 根据真实代码仓库里的问题描述，自主查找文件、修改代码并交付补丁。</p>
+      </div>
+      <a href="/Resources/project-gemma4agent-kaggle-silver.png" target="_blank" rel="noopener"><img width="4800" height="2960" src="/Resources/project-gemma4agent-kaggle-silver.png" alt="查看 Kaggle 银牌证书原图"></a>
+    </header>
+    <section class="gem-scene" aria-labelledby="gem-0">
+      <h2 id="gem-0"><span>01</span> 文件定位</h2>
+      <p>Rich 遇到含有 ~ 的网址时，高亮会提前结束。两次运行选了不同的文件，结果也截然不同。下面用关键词检索示意如何缩小范围。</p>
+      <div class="gem-board">
+        <div class="phase"></div>
+        <svg class="art" role="img" aria-label="文件定位" viewBox="0 0 780 322"></svg>
+        <div class="caption" aria-live="polite"></div>
+        <div class="gem-controls">
+          <button type="button" class="pause">播放</button>
+          <input type="range" min="0" max="14" step=".01" value="0" aria-label="文件定位 · 进度">
+          <button type="button" class="again">↻ 重播</button>
+        </div>
+      </div>
+
+    </section><section class="gem-scene" aria-labelledby="gem-1">
+      <h2 id="gem-1"><span>02</span> 动态时间预算</h2>
+      <p>同样三道题，每轮只有 5 秒。第二轮先为后两题预留时间，再根据难题上次是否生成了补丁，决定这次能给它多久。</p>
+      <div class="gem-board">
+        <div class="phase"></div>
+        <svg class="art" role="img" aria-label="动态时间预算" viewBox="0 0 780 322"></svg>
+        <div class="caption" aria-live="polite"></div>
+        <div class="gem-controls">
+          <button type="button" class="pause">播放</button>
+          <input type="range" min="0" max="14" step=".01" value="0" aria-label="动态时间预算 · 进度">
+          <button type="button" class="again">↻ 重播</button>
+        </div>
+      </div>
+<label>Hard 上次超时前 <select>
+        <option value="8">已生成补丁</option>
+        <option value="6">未生成补丁</option>
+      </select></label>
+      <small>模拟对照。评测实验中为后续每题预留 4 分钟，每题分配 4–8 分钟。正式参赛时采用固定的 6 分钟上限。</small>
+    </section><section class="gem-scene" aria-labelledby="gem-2">
+      <h2 id="gem-2"><span>03</span> 提交验证</h2>
+      <p>测试规定程序应该做什么，Agent 决定怎么改代码。在这个本地原型里，运行 Agent 的宿主程序负责执行 pytest，只有当前补丁通过检查才能导出。</p>
+      <div class="gem-board">
+        <div class="phase"></div>
+        <svg class="art" role="img" aria-label="提交验证" viewBox="0 0 780 322"></svg>
+        <div class="caption" aria-live="polite"></div>
+        <div class="gem-controls">
+          <button type="button" class="pause">播放</button>
+          <input type="range" min="0" max="14" step=".01" value="0" aria-label="提交验证 · 进度">
+          <button type="button" class="again">↻ 重播</button>
+        </div>
+      </div>
+
+    </section>
+  </article>
     <noscript><p class="lab-phase-note">当前为静态预览。开启 JavaScript 可切换实验标签和主题；所有交互实验仍未开放。</p></noscript>
   </main>
   <footer class="site-footer"><div class="footer-inner"><span>© <span id="year">2026</span> XIANG LI</span></div></footer>

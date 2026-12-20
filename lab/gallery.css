@@ -203,3 +203,18 @@ html[data-lab-entry="pending"] .gallery-hero{animation:lab-entry-fallback 4s ste
  .coupling-story .coupling-fused-edges,.coupling-story .coupling-hd,.coupling-story .coupling-correct,.coupling-story .coupling-check,.coupling-story .coupling-phase-correct{opacity:1!important;stroke-dashoffset:0!important}
  .sna-focus-story .sna-focus-boundary{opacity:1!important}.sna-focus-story .sna-focus-core circle{fill:var(--lab-orange)!important}
 }
+.gallery-art .gem-route text {font:600 21px monospace;text-anchor:middle;dominant-baseline:central;fill:#292448}
+.gallery-art .gem-route rect {fill:#fff;stroke:#9188bc;stroke-width:2}
+.gallery-art .gem-route .gem-track {stroke:#9089aa;stroke-width:3;stroke-dasharray:5 7}
+.gallery-art .gem-route .gem-bad,.gallery-art .gem-route .gem-good {stroke-width:6;stroke-dasharray:1}
+.gallery-art .gem-route .gem-bad {stroke:#c84232;animation:gem-retry 6s linear infinite}
+.gallery-art .gem-route .gem-good {stroke:#117458;animation:gem-found 6s ease infinite}
+.gallery-art .gem-route g path {stroke:white;stroke-width:8;stroke-linejoin:round}
+.gem-route .gem-cross,.gem-route .gem-check {transform-box:fill-box;transform-origin:center}
+.gem-route .gem-cross {animation:gem-cross 6s ease infinite}
+.gem-route .gem-check {animation:gem-check 6s ease infinite}
+@keyframes gem-retry {0%,100%{stroke-dashoffset:1}22%,45%{stroke-dashoffset:0;opacity:1}55%,99%{stroke-dashoffset:0;opacity:.28}}
+@keyframes gem-found {0%,43%{stroke-dashoffset:1}70%,96%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes gem-cross {0%,19%,100%{transform:scale(0)}24%,42%{transform:scale(1.1)}50%,95%{transform:scale(.76)}}
+@keyframes gem-check {0%,65%,100%{transform:scale(0)}72%{transform:scale(1.18)}79%,96%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.gallery-art .gem-route *{animation:none!important}}
